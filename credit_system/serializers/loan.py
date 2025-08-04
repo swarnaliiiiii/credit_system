@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from credit_system.models.customers import Customer
-from credit_system.serializers.loan import Loan
+from credit_system.models.loan import Loan
 
 class LoanInput(serializers.Serializer):
     customer_id = serializers.IntegerField()
