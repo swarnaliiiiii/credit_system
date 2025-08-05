@@ -59,9 +59,10 @@ class CreateLoanView(APIView):
             return Response(response.data, status=status.HTTP_200_OK)
 
         # Loan approved, create loan record
+        # Fixed: Removed the loan_id assignment since it's not in the input data
+        # The model should auto-generate this if it's a primary key
         loan = Loan.objects.create(
             Customer_id=customer,
-            loan_id=data['loan_id'] if 'loan_id' in data else None,
             loan_amount=data['loan_amount'],
             tenure=data['tenure'],
             interest_rate=corrected_rate,

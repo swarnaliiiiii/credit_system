@@ -43,5 +43,5 @@ class CheckEligibilityView(APIView):
         }
 
         # Return eligibility result
-        response_serializer = loanOutput(data=response_data)
+        response_serializer = loanOutput(response_data)
         return Response(response_serializer.data)

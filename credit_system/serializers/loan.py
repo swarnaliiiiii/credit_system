@@ -32,7 +32,7 @@ class CreateLoanResponse(serializers.Serializer):
     tenure = serializers.IntegerField()
 
 class LoanDetailSerializer(serializers.ModelSerializer):
-    customer_id = serializers.IntegerField(source='customer.customer_id')
+    customer_id = serializers.IntegerField(source='Customer_id.customer_id')
 
     class Meta:
         model = Loan
@@ -41,10 +41,10 @@ class LoanDetailSerializer(serializers.ModelSerializer):
             'customer_id',
             'loan_amount',
             'interest_rate',
-            'monthly_installment',
+            'monthly_payment',
             'tenure',
             'emis_paid_on_time',
-            'start_date',
+            'date_of_approval',
             'end_date'
         ]
 

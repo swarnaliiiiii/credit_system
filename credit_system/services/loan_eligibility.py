@@ -22,7 +22,7 @@ def cal_credit(customer, loans):
     total_loans = loans.count()
     score -= total_loans * 2
 
-    recent_loans = loans.filter(start_date__year=today.year).count()
+    recent_loans = loans.filter(date_of_approval__year=today.year).count()
     score -= recent_loans * 3
 
     total_volume = loans.aggregate(Sum('loan_amount'))['loan_amount__sum'] or 0
