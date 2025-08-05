@@ -3,9 +3,9 @@ from credit_system.serializers.loan import LoanInput, loanOutput
 from django.db.models import Q, Sum, Count
 from datetime import date
 
-def cal_credit(customer_id, loans):
-    customer = Customer.objects.get(customer_id=customer_id)
-    loans = Loan.objects.filter(customer=customer)
+def cal_credit(customer, loans):
+    # customer = Customer.objects.get(customer_id=customer_id)
+    # loans = Loan.objects.filter(customer=customer)
     today = date.today()
     score = 100
 

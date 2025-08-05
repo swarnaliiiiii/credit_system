@@ -2,9 +2,13 @@ from django.core.management.base import BaseCommand
 from credit_system.tasks.import_data import import_customers, import_loans
 
 class Command(BaseCommand):
-    help = "Trigger background task to import customer and loan data"
+    help = "Import customer and loan data (ordered)"
 
     def handle(self, *args, **kwargs):
-        import_customers.delay()
-        import_loans.delay()
-        self.stdout.write(self.style.SUCCESS("triggered"))
+        print("📥 Starting customer import...")
+        import_customers()  # Run synchronously (not delay)
+
+        print("📥 Starting loan import...")
+        import_loans.delay()  # Background
+
+        self.stdout.write(self.style.SUCCESS("Import started"))

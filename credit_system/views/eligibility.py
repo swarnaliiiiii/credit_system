@@ -13,19 +13,24 @@ from django.utils import timezone
 
 class CheckEligibilityView(APIView):
     def post(self, request):
+        # Receive eligibility check request
         serializer = LoanInput(data=request.data)
         if not serializer.is_valid():
+            # Invalid input data
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
         data = serializer.validated_data
         customer = Customer.objects.get(customer_id=data['customer_id'])
-        past_loans = Loan.objects.filter(customer=customer)
+        past_loans = Loan.objects.filter(Customer_id=customer)
 
+        # Calculate credit score
         score = cal_credit(customer, past_loans)
 
+        # Calculate EMI for requested loan
         emi = calculate_emi(data['loan_amount'], data['interest_rate'], data['tenure'])
-        total_current_emi = sum([loan.monthly_installment for loan in past_loans if loan.end_date > timezone.now().date()])
+        total_current_emi = sum([loan.monthly_payment for loan in past_loans if loan.end_date > timezone.now().date()])
 
+        # Decide approval and correct interest rate
         approved, corrected_rate = decide_approval(score, data['interest_rate'], total_current_emi + emi, customer.monthly_salary)
 
         response_data = {
@@ -37,5 +42,6 @@ class CheckEligibilityView(APIView):
             "monthly_installment": emi,
         }
 
+        # Return eligibility result
         response_serializer = loanOutput(data=response_data)
         return Response(response_serializer.data)
